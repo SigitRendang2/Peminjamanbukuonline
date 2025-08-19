@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Peminjaman Buku</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="logo">
+        <i class="fas fa-book-open"></i>
+        <h2>Sistem Peminjaman Buku</h2>
+      </div>
+      <nav class="nav">
+        <a href="#home" class="nav-link active">Beranda</a>
+        <a href="#peminjaman" class="nav-link">Peminjaman</a>
+        <a href="#data" class="nav-link">Data</a>
+        <a href="#about" class="nav-link">Tentang</a>
+      </nav>
+    </div>
+  </header>
+  <!-- Main Content -->
+<main class="main">
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Selamat Datang di Sistem Peminjaman Buku</h1>
+        <p>Kelola peminjaman buku dengan mudah dan efisien</p>
+        <div class="hero-stats">
+          <div class="stat-card">
+            <i class="fas fa-users"></i>
+            <h3>150+</h3>
+            <p>Peminjam Aktif</p>
+          </div>
+          <div class="stat-card">
+            <i class="fas fa-book"></i>
+            <h3>500+</h3>
+            <p>Buku Tersedia</p>
+          </div>
+          <div class="stat-card">
+            <i class="fas fa-clock"></i>
+            <h3>24/7</h3>
+            <p>Layanan</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Form Section -->
+  <section id="peminjaman" class="form-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Form Peminjaman Buku</h2>
+      <p>Isi form di bawah ini untuk meminjam buku</p>
+    </div>
+    <div class="form-container">
+      <form id="formPeminjaman" class="peminjaman-form">
+        <div class="form-group">
+          <label for="nama"><i class="fas fa-user"></i> Nama Peminjam</label>
+          <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" required>
+        </div>
+        <div class="form-group">
+          <label for="kelas"><i class="fas fa-graduation-cap"></i> Kelas</label>
+          <input type="text" id="kelas" name="kelas" placeholder="Contoh: XII IPA 1" required>
+        </div>
+        <div class="form-group">
+          <label for="judul_buku"><i class="fas fa-book"></i> Judul Buku</label>
+          <input type="text" id="judul_buku" name="judul_buku" placeholder="Masukkan judul buku" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="tanggal_pinjam"><i class="fas fa-calendar-plus"></i> Tanggal Pinjam</label>
+            <input type="date" id="tanggal_pinjam" name="tanggal_pinjam" required>
+          </div>
+          <div class="form-group">
+            <label for="tanggal_kembali"><i class="fas fa-calendar-check"></i> Tanggal Kembali</label>
+            <input type="date" id="tanggal_kembali" name="tanggal_kembali" required>
+          </div>
+        </div>
+        <button type="submit" class="submit-btn">
+          <i class="fas fa-save"></i> Simpan Peminjaman
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+<!-- Data Section -->
+<section id="data" class="data-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Data Peminjaman</h2>
+      <p>Daftar semua peminjaman buku</p>
+    </div>
+    <div class="table-container">
+      <div class="table-header">
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchInput" placeholder="Cari peminjaman...">
+        </div>
+        <button class="refresh-btn" onclick="loadData()">
+          <i class="fas fa-sync-alt"></i> Refresh
+        </button>
+      </div>
+      <div class="table-wrapper">
+        <table id="dataTable" class="data-table">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama</th>
+              <th>Kelas</th>
+              <th>Judul Buku</th>
+              <th>Tanggal Pinjam</th>
+              <th>Tanggal Kembali</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <!-- Data will be loaded here -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- About Section -->
+<section id="about" class="about-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Tentang Sistem</h2>
+      <p>Informasi tentang sistem peminjaman buku</p>
+    </div>
+    <div class="about-content">
+      <div class="about-card">
+        <i class="fas fa-info-circle"></i>
+        <h3>Fitur Utama</h3>
+        <ul>
+          <li>Pendaftaran peminjaman buku secara online</li>
+          <li>Pencarian dan filter data peminjaman</li>
+          <li>Notifikasi status peminjaman</li>
+          <li>Laporan peminjaman yang terperinci</li>
+        </ul>
+      </div>
+      <div class="about-card">
+        <i class="fas fa-cog"></i>
+        <h3>Cara Penggunaan</h3>
+        <ol>
+          <li>Isi form peminjaman dengan data lengkap</li>
+          <li>Pilih tanggal pinjam dan kembali</li>
+          <li>Klik tombol "Simpan Peminjaman"</li>
+          <li>Data akan tersimpan dan dapat dilihat di tabel</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>Sistem Peminjaman Buku</h3>
+        <p>Platform digital untuk mengelola peminjaman buku dengan mudah dan efisien.</p>
+      </div>
+      <div class="footer-section">
+        <h3>Kontak</h3>
+        <p><i class="fas fa-envelope"></i> info@peminjamanbuku.com</p>
+        <p><i class="fas fa-phone"></i> +62 123 456 789</p>
+        <p><i class="fas fa-map-marker-alt"></i> Jl. Pendidikan No. 123</p>
+      </div>
+      <div class="footer-section">
+        <h3>Ikuti Kami</h3>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Sistem Peminjaman Buku. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+<!-- Loading Modal -->
+<div id="loadingModal" class="modal">
+  <div class="modal-content">
+    <div class="spinner"></div>
+    <p>Memproses data...</p>
+  </div>
+</div>
+
+<!-- Success Modal -->
+<div id="successModal" class="modal">
+  <div class="modal-content success">
+    <i class="fas fa-check-circle"></i>
+    <h3>Berhasil!</h3>
+    <p id="successMessage">Data peminjaman berhasil disimpan!</p>
+    <button onclick="closeModal('successModal')" class="btn-primary">OK</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
